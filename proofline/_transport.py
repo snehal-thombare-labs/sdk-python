@@ -119,6 +119,8 @@ def token_value(token: str | SecretStr | None) -> SecretStr:
     value = secret.get_secret_value()
     if not value or any(character.isspace() for character in value):
         raise ValueError("Pass a Proofline token or set PROOFLINE_TOKEN.")
+    if not (value.isascii() and value.isprintable()):
+        raise ValueError("The Proofline token contains a character that cannot be used.")
     return secret
 
 
